@@ -1,4 +1,41 @@
 package careerapp;
 
-public class Student {
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** A student user, with a profile  */
+public class Student extends User {
+    private final List<Qualification> qualifications = new ArrayList<>();
+    private final List<String> interests = new ArrayList<>();
+    private String preferences = "";
+    private final Map<String, StudentSkill> skills = new HashMap<>();
+
+    public Student(int userId, String username, String passwordHash, String salt) {
+        super(userId, username, passwordHash, salt, Role.STUDENT);
+    }
+
+    @Override
+    public String getDashboardName() {
+        return "StudentDashboard";
+    }
+
+    public void addQualification(Qualification q) { qualifications.add(q); }
+    public void addInterest(String interest) { interests.add(interest); }
+    public void setPreferences(String preferences) { this.preferences = preferences; }
+
+    /** Adds a skill, or overwrites the rating if the student already has it. */
+    public void addOrUpdateSkill(Skill skill, int rating) {
+        skills.put(skill.getName().toLowerCase(), new StudentSkill(skill, rating));
+    }
+
+    public void removeSkill(String skillName) {
+        skills.remove(skillName.toLowerCase());
+    }
+
+    public List<Qualification> getQualifications() { return new ArrayList<>(qualifications); }
+    public List<String> getInterests() { return new ArrayList<>(interests); }
+    public String getPreferences() { return preferences; }
+    public List<StudentSkill> getSkills() { return new ArrayList<>(skills.values()); }
 }
